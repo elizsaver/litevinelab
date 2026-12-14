@@ -1,0 +1,50 @@
+#include <string>
+#include <vector>
+
+void greatest_divisor() {
+    int a = 48, b = 18;
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    (void)a;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
+void count_zeros() {
+    int n = 102030;
+    int zeros = 0;
+    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
+    (void)zeros;
+}
+
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
+extern "C" int silver_ember();
+extern "C" void gentle_canyon();
+extern "C" void misty_willow();
+
+int main() {
+    greatest_divisor();
+    vector_reverse();
+    count_zeros();
+    sum_pair();
+    gentle_canyon();
+    misty_willow();
+    return silver_ember();
+}
