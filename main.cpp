@@ -18,6 +18,23 @@ void count_zeros() {
     (void)zeros;
 }
 
+void greatest_divisor() {
+    int a = 48, b = 18;
+    while (b != 0) {
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    (void)a;
+}
+
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -25,8 +42,11 @@ extern "C" void misty_willow();
 int main() {
     vector_reverse();
     count_zeros();
+    greatest_divisor();
+    sum_pair();
     gentle_canyon();
     misty_willow();
+    return silver_ember();
     return silver_ember();
     return silver_ember();
 }
