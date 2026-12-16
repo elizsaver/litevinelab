@@ -35,6 +35,20 @@ void sum_pair() {
     (void)total;
 }
 
+void merge_text() {
+    std::string a = "quiet";
+    std::string b = "stone";
+    std::string joined = a + "_" + b;
+    (void)joined;
+}
+
+void xor_checksum() {
+    int values[4] = {12, 7, 25, 40};
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) checksum ^= values[i];
+    (void)checksum;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -44,8 +58,11 @@ int main() {
     count_zeros();
     greatest_divisor();
     sum_pair();
+    merge_text();
+    xor_checksum();
     gentle_canyon();
     misty_willow();
+    return silver_ember();
     return silver_ember();
     return silver_ember();
     return silver_ember();
