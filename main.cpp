@@ -49,6 +49,18 @@ void xor_checksum() {
     (void)checksum;
 }
 
+void shift_right() {
+    unsigned int n = 256u;
+    unsigned int shifted = n >> 3;
+    (void)shifted;
+}
+
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -60,8 +72,11 @@ int main() {
     sum_pair();
     merge_text();
     xor_checksum();
+    shift_right();
+    double_value();
     gentle_canyon();
     misty_willow();
+    return silver_ember();
     return silver_ember();
     return silver_ember();
     return silver_ember();
