@@ -61,6 +61,23 @@ void double_value() {
     (void)doubled;
 }
 
+void count_multiples() {
+    int count = 0;
+    for (int i = 1; i <= 100; ++i) {
+        if (i % 7 == 0) count += 1;
+    }
+    (void)count;
+}
+
+void swap_values() {
+    int a = 5, b = 11;
+    int tmp = a;
+    a = b;
+    b = tmp;
+    (void)a;
+    (void)b;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -74,8 +91,11 @@ int main() {
     xor_checksum();
     shift_right();
     double_value();
+    count_multiples();
+    swap_values();
     gentle_canyon();
     misty_willow();
+    return silver_ember();
     return silver_ember();
     return silver_ember();
     return silver_ember();
