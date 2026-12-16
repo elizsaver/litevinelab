@@ -28,20 +28,6 @@ void greatest_divisor() {
     (void)a;
 }
 
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
-}
-
-void merge_text() {
-    std::string a = "quiet";
-    std::string b = "stone";
-    std::string joined = a + "_" + b;
-    (void)joined;
-}
-
 void xor_checksum() {
     int values[4] = {12, 7, 25, 40};
     int checksum = 0;
@@ -86,8 +72,6 @@ int main() {
     vector_reverse();
     count_zeros();
     greatest_divisor();
-    sum_pair();
-    merge_text();
     xor_checksum();
     shift_right();
     double_value();
@@ -95,6 +79,7 @@ int main() {
     swap_values();
     gentle_canyon();
     misty_willow();
+    return silver_ember();
     return silver_ember();
     return silver_ember();
     return silver_ember();
