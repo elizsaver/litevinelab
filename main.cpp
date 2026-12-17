@@ -49,20 +49,6 @@ void count_multiples() {
     (void)count;
 }
 
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
-}
-
-void merge_text() {
-    std::string a = "quiet";
-    std::string b = "stone";
-    std::string joined = a + "_" + b;
-    (void)joined;
-}
-
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -74,10 +60,9 @@ int main() {
     xor_checksum();
     double_value();
     count_multiples();
-    sum_pair();
-    merge_text();
     gentle_canyon();
     misty_willow();
+    return silver_ember();
     return silver_ember();
     return silver_ember();
     return silver_ember();
