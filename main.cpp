@@ -87,6 +87,31 @@ void encode_vlq_midi_delta() {
     (void)result;
 }
 
+void verify_cross_product_antisymmetry() {
+    long long ux = 4, uy = 1;
+    long long vx = 2, vy = 5;
+    long long cross = ux * vy - uy * vx;
+    long long reversed = vx * uy - vy * ux;
+    bool antisymmetric = cross == -reversed;
+    long long result = cross;
+    (void)antisymmetric;
+    (void)result;
+}
+
+void classify_turn_orientation() {
+    int triples[4][6] = {{0, 0, 1, 1, 2, 2}, {0, 0, 1, 0, 1, 1}, {0, 0, 1, 1, 2, 0}, {2, 3, 2, 3, 5, 1}};
+    int left_turns = 0, right_turns = 0, straight = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long cross = static_cast<long long>(triples[i][2] - triples[i][0]) * (triples[i][5] - triples[i][1]) -
+                          static_cast<long long>(triples[i][3] - triples[i][1]) * (triples[i][4] - triples[i][0]);
+        if (cross > 0) ++left_turns;
+        else if (cross < 0) ++right_turns;
+        else ++straight;
+    }
+    int result = left_turns * 100 + right_turns * 10 + straight;
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -100,6 +125,8 @@ int main() {
     count_multiples();
     longest_valid_by_counters();
     encode_vlq_midi_delta();
+    verify_cross_product_antisymmetry();
+    classify_turn_orientation();
     gentle_canyon();
     misty_willow();
     return silver_ember();
