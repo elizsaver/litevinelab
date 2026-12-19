@@ -112,6 +112,43 @@ void classify_turn_orientation() {
     (void)result;
 }
 
+void compute_crc16_ccitt() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFu;
+    std::vector<unsigned int> trace;
+    for (char ch : data) {
+        unsigned int top = crc >> 8;
+        crc = ((crc << 8) & 0xFFFFu) ^ (static_cast<unsigned int>(static_cast<unsigned char>(ch)) << 8);
+        crc ^= top << 8;
+        for (int bit = 0; bit < 8; ++bit) {
+            bool high_set = (crc & 0x8000u) != 0u;
+            crc = (crc << 1) & 0xFFFFu;
+            if (high_set) {
+                crc ^= 0x1021u;
+            }
+        }
+        trace.push_back(crc);
+    }
+    unsigned int result = trace.empty() ? crc : trace.back();
+    (void)result;
+}
+
+void classify_point_quadrant() {
+    int points[6][2] = {{3, 2}, {-1, 4}, {-5, -5}, {2, -7}, {0, 3}, {0, 0}};
+    int histogram[5] = {0, 0, 0, 0, 0};
+    for (int i = 0; i < 6; ++i) {
+        int x = points[i][0], y = points[i][1];
+        int quadrant = 0;
+        if (x > 0 && y > 0) quadrant = 1;
+        else if (x < 0 && y > 0) quadrant = 2;
+        else if (x < 0 && y < 0) quadrant = 3;
+        else if (x > 0 && y < 0) quadrant = 4;
+        ++histogram[quadrant];
+    }
+    int result = histogram[1] + 10 * histogram[2] + 100 * histogram[3] + 1000 * histogram[4] + 10000 * histogram[0];
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -127,6 +164,8 @@ int main() {
     encode_vlq_midi_delta();
     verify_cross_product_antisymmetry();
     classify_turn_orientation();
+    compute_crc16_ccitt();
+    classify_point_quadrant();
     gentle_canyon();
     misty_willow();
     return silver_ember();
