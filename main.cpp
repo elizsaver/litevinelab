@@ -149,6 +149,32 @@ void classify_point_quadrant() {
     (void)result;
 }
 
+void first_repeating_character() {
+    std::string s = "geeksforgeeks";
+    char repeated = '\0';
+    std::size_t position = std::string::npos;
+    for (std::size_t i = 0; i < s.size() && repeated == '\0'; ++i) {
+        for (std::size_t j = i + 1; j < s.size(); ++j) {
+            if (s[i] == s[j]) { repeated = s[i]; position = i; break; }
+        }
+    }
+    (void)repeated;
+    (void)position;
+}
+
+void union_aabb_boxes() {
+    int boxes[3][4] = {{0, 0, 2, 3}, {-4, 1, 1, 5}, {2, -2, 6, 0}};
+    int min_x = boxes[0][0], min_y = boxes[0][1], max_x = boxes[0][2], max_y = boxes[0][3];
+    for (int i = 1; i < 3; ++i) {
+        min_x = boxes[i][0] < min_x ? boxes[i][0] : min_x;
+        min_y = boxes[i][1] < min_y ? boxes[i][1] : min_y;
+        max_x = boxes[i][2] > max_x ? boxes[i][2] : max_x;
+        max_y = boxes[i][3] > max_y ? boxes[i][3] : max_y;
+    }
+    int result = (max_x - min_x) * (max_y - min_y);
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -166,6 +192,8 @@ int main() {
     classify_turn_orientation();
     compute_crc16_ccitt();
     classify_point_quadrant();
+    first_repeating_character();
+    union_aabb_boxes();
     gentle_canyon();
     misty_willow();
     return silver_ember();
