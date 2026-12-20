@@ -175,6 +175,32 @@ void union_aabb_boxes() {
     (void)result;
 }
 
+void sum_geometric_series_fraction() {
+    double ratio = 0.5, term = 3.0, sum = 0.0;
+    for (int i = 0; i < 40; ++i) {
+        sum += term;
+        term *= ratio;
+    }
+    double closed = 3.0 / (1.0 - ratio);
+    (void)sum;
+    (void)closed;
+}
+
+void count_trailing_zero_bits() {
+    unsigned int value = 0x00A40000u;
+    int zeros = 0;
+    if (value == 0u) {
+        zeros = 32;
+    } else {
+        while ((value & 1u) == 0u) {
+            value >>= 1;
+            ++zeros;
+        }
+    }
+    int result = zeros;
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -194,6 +220,8 @@ int main() {
     classify_point_quadrant();
     first_repeating_character();
     union_aabb_boxes();
+    sum_geometric_series_fraction();
+    count_trailing_zero_bits();
     gentle_canyon();
     misty_willow();
     return silver_ember();
