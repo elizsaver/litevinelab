@@ -201,6 +201,28 @@ void count_trailing_zero_bits() {
     (void)result;
 }
 
+void sum_central_binomial() {
+    long long central = 1;
+    int n = 12;
+    for (int k = 1; k <= n; ++k) central = central * (n + k) / k;
+    long long running = 0;
+    for (int k = 0; k <= 2 * n; ++k) running += k;
+    (void)central;
+    (void)running;
+}
+
+void dedup_sorted_in_place() {
+    std::vector<int> sorted = {1, 1, 2, 3, 3, 3, 5, 8, 8, 13};
+    std::size_t write = 0;
+    for (std::size_t read = 0; read < sorted.size(); ++read) {
+        if (write == 0 || sorted[read] != sorted[write - 1]) sorted[write++] = sorted[read];
+    }
+    sorted.resize(write);
+    int removed = 10 - static_cast<int>(write);
+    (void)removed;
+    (void)sorted.back();
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -222,6 +244,8 @@ int main() {
     union_aabb_boxes();
     sum_geometric_series_fraction();
     count_trailing_zero_bits();
+    sum_central_binomial();
+    dedup_sorted_in_place();
     gentle_canyon();
     misty_willow();
     return silver_ember();
