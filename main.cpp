@@ -223,6 +223,36 @@ void dedup_sorted_in_place() {
     (void)sorted.back();
 }
 
+void count_linear_congruence_solutions() {
+    int a = 6, b = 9, m = 15;
+    int g = 0;
+    {
+        int x = a, y = m;
+        while (y != 0) { int t = x % y; x = y; y = t; }
+        g = x;
+    }
+    int solutions = 0;
+    if (b % g == 0) {
+        for (int x = 0; x < m; ++x) solutions += (a * x % m == b % m);
+    }
+    bool matches = (solutions == g || (g != 0 && b % g != 0 && solutions == 0));
+    (void)solutions;
+    (void)matches;
+}
+
+void find_missing_number_xor() {
+    int present[8] = {0, 1, 3, 4, 5, 6, 7, 8};
+    int xor_all = 0;
+    for (int i = 0; i <= 8; ++i) xor_all ^= i;
+    for (int p : present) xor_all ^= p;
+    int sum_expected = 8 * 9 / 2;
+    int sum_actual = 0;
+    for (int p : present) sum_actual += p;
+    bool consistent = (xor_all == sum_expected - sum_actual);
+    (void)xor_all;
+    (void)consistent;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -246,6 +276,8 @@ int main() {
     count_trailing_zero_bits();
     sum_central_binomial();
     dedup_sorted_in_place();
+    count_linear_congruence_solutions();
+    find_missing_number_xor();
     gentle_canyon();
     misty_willow();
     return silver_ember();
