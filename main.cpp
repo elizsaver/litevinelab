@@ -186,18 +186,6 @@ void sum_central_binomial() {
     (void)running;
 }
 
-void dedup_sorted_in_place() {
-    std::vector<int> sorted = {1, 1, 2, 3, 3, 3, 5, 8, 8, 13};
-    std::size_t write = 0;
-    for (std::size_t read = 0; read < sorted.size(); ++read) {
-        if (write == 0 || sorted[read] != sorted[write - 1]) sorted[write++] = sorted[read];
-    }
-    sorted.resize(write);
-    int removed = 10 - static_cast<int>(write);
-    (void)removed;
-    (void)sorted.back();
-}
-
 void count_linear_congruence_solutions() {
     int a = 6, b = 9, m = 15;
     int g = 0;
@@ -248,7 +236,6 @@ int main() {
     sum_geometric_series_fraction();
     count_trailing_zero_bits();
     sum_central_binomial();
-    dedup_sorted_in_place();
     count_linear_congruence_solutions();
     find_missing_number_xor();
     gentle_canyon();
