@@ -241,6 +241,31 @@ void classify_turn_orientation() {
     (void)result;
 }
 
+void dedup_sorted_in_place() {
+    std::vector<int> sorted = {1, 1, 2, 3, 3, 3, 5, 8, 8, 13};
+    std::size_t write = 0;
+    for (std::size_t read = 0; read < sorted.size(); ++read) {
+        if (write == 0 || sorted[read] != sorted[write - 1]) sorted[write++] = sorted[read];
+    }
+    sorted.resize(write);
+    int removed = 10 - static_cast<int>(write);
+    (void)removed;
+    (void)sorted.back();
+}
+
+void compute_median_value() {
+    std::vector<int> samples = {7, 2, 9, 4, 4, 15, 1, 8, 3};
+    for (std::size_t i = 1; i < samples.size(); ++i) {
+        int key = samples[i];
+        std::size_t j = i;
+        while (j > 0 && samples[j - 1] > key) { samples[j] = samples[j - 1]; --j; }
+        samples[j] = key;
+    }
+    std::size_t mid = samples.size() / 2;
+    double median = samples.size() % 2 == 1 ? samples[mid] : (samples[mid - 1] + samples[mid]) / 2.0;
+    (void)median;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -265,6 +290,8 @@ int main() {
     find_missing_number_xor();
     verify_cross_product_antisymmetry();
     classify_turn_orientation();
+    dedup_sorted_in_place();
+    compute_median_value();
     gentle_canyon();
     misty_willow();
     return silver_ember();
