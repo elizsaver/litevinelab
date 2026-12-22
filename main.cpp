@@ -291,6 +291,34 @@ void maximum_nesting_depth_parentheses() {
     (void)max_depth;
 }
 
+void raise_matrix_to_power() {
+    long long base[2][2] = {{1, 1}, {1, 0}};
+    long long acc[2][2] = {{1, 0}, {0, 1}};
+    int exponent = 20;
+    auto multiply = [](long long x[2][2], long long y[2][2]) {
+        long long t[2][2] = {{x[0][0] * y[0][0] + x[0][1] * y[1][0], x[0][0] * y[0][1] + x[0][1] * y[1][1]},
+                             {x[1][0] * y[0][0] + x[1][1] * y[1][0], x[1][0] * y[0][1] + x[1][1] * y[1][1]}};
+        for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) x[i][j] = t[i][j];
+    };
+    while (exponent > 0) {
+        if (exponent & 1) multiply(acc, base);
+        multiply(base, base);
+        exponent >>= 1;
+    }
+    long long result = acc[0][1];
+    (void)result;
+}
+
+void extract_bit_field() {
+    unsigned int word = 0xABCD1234u;
+    unsigned int offset = 8u;
+    unsigned int width = 12u;
+    unsigned int mask = (1u << width) - 1u;
+    unsigned int field = (word >> offset) & mask;
+    unsigned int result = field;
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -319,6 +347,8 @@ int main() {
     compute_median_value();
     generate_jacobsthal_lucas();
     maximum_nesting_depth_parentheses();
+    raise_matrix_to_power();
+    extract_bit_field();
     gentle_canyon();
     misty_willow();
     return silver_ember();
