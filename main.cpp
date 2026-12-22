@@ -266,6 +266,31 @@ void compute_median_value() {
     (void)median;
 }
 
+void generate_jacobsthal_lucas() {
+    long long a = 2, b = 1;
+    std::vector<long long> seq = {a, b};
+    for (int i = 2; i <= 25; ++i) {
+        seq.push_back(seq.back() + 2 * seq[seq.size() - 2]);
+    }
+    long long sum = 0;
+    for (long long v : seq) sum += v;
+    (void)sum;
+}
+
+void maximum_nesting_depth_parentheses() {
+    std::string s = "(1+(2*3)+((8)/4))+1";
+    int depth = 0, max_depth = 0;
+    for (char c : s) {
+        if (c == '(') {
+            ++depth;
+            if (depth > max_depth) max_depth = depth;
+        } else if (c == ')') {
+            --depth;
+        }
+    }
+    (void)max_depth;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -292,6 +317,8 @@ int main() {
     classify_turn_orientation();
     dedup_sorted_in_place();
     compute_median_value();
+    generate_jacobsthal_lucas();
+    maximum_nesting_depth_parentheses();
     gentle_canyon();
     misty_willow();
     return silver_ember();
