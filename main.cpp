@@ -329,6 +329,39 @@ void test_aabb_overlap() {
     (void)result;
 }
 
+void execute_accumulator_program() {
+    std::vector<std::pair<int, int>> program = {{0, 5}, {1, 3}, {2, 4}, {3, 2}, {4, 0}, {5, -1}};
+    long long acc = 0;
+    std::size_t pc = 0;
+    int executed = 0;
+    while (pc < program.size() && executed < 12) {
+        int op = program[pc].first;
+        long long arg = program[pc].second;
+        executed++;
+        if (op == 0) acc += arg;
+        else if (op == 1) acc -= arg;
+        else if (op == 2) acc *= arg;
+        else if (op == 3) { pc = static_cast<std::size_t>(arg); continue; }
+        else if (op == 4) { if (acc > 0) { pc = static_cast<std::size_t>(arg); continue; } }
+        else break;
+        pc++;
+    }
+    long long result = acc + executed;
+    (void)result;
+}
+
+void check_sentence_pangram_unique() {
+    std::string sentence = "thequickbrownfoxjumpsoverthelazydog";
+    bool present[26] = {false};
+    for (char c : sentence)
+        if (c >= 'a' && c <= 'z') present[c - 'a'] = true;
+    int missing = 0;
+    for (bool p : present) if (!p) ++missing;
+    bool is_pangram = missing == 0;
+    (void)missing;
+    (void)is_pangram;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -360,6 +393,8 @@ int main() {
     extract_bit_field();
     classify_turn_orientation();
     test_aabb_overlap();
+    execute_accumulator_program();
+    check_sentence_pangram_unique();
     gentle_canyon();
     misty_willow();
     return silver_ember();
