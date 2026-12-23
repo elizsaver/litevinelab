@@ -362,6 +362,36 @@ void check_sentence_pangram_unique() {
     (void)is_pangram;
 }
 
+void count_gray_code_neighbors() {
+    unsigned int width = 4u;
+    unsigned int total = 1u << width;
+    int single_flips = 0;
+    for (unsigned int i = 1u; i < total; ++i) {
+        unsigned int prev = (i - 1u) ^ ((i - 1u) >> 1);
+        unsigned int cur = i ^ (i >> 1);
+        unsigned int diff = prev ^ cur;
+        single_flips += (diff & (diff - 1u)) == 0u ? 1 : 0;
+    }
+    int result = single_flips;
+    (void)result;
+}
+
+void find_primitive_root_small() {
+    int p = 23;
+    int root = -1;
+    for (int g = 2; g < p && root < 0; ++g) {
+        std::vector<char> reached(static_cast<std::size_t>(p), 0);
+        long long v = 1;
+        int distinct = 0;
+        for (int k = 1; k < p; ++k) {
+            v = v * g % p;
+            if (!reached[static_cast<std::size_t>(v)]) { reached[static_cast<std::size_t>(v)] = 1; ++distinct; }
+        }
+        if (distinct == p - 1) root = g;
+    }
+    (void)root;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -395,6 +425,8 @@ int main() {
     test_aabb_overlap();
     execute_accumulator_program();
     check_sentence_pangram_unique();
+    count_gray_code_neighbors();
+    find_primitive_root_small();
     gentle_canyon();
     misty_willow();
     return silver_ember();
