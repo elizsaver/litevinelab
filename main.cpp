@@ -305,6 +305,30 @@ void extract_bit_field() {
     (void)result;
 }
 
+void classify_turn_orientation() {
+    int triples[4][6] = {{0, 0, 1, 1, 2, 2}, {0, 0, 1, 0, 1, 1}, {0, 0, 1, 1, 2, 0}, {2, 3, 2, 3, 5, 1}};
+    int left_turns = 0, right_turns = 0, straight = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long cross = static_cast<long long>(triples[i][2] - triples[i][0]) * (triples[i][5] - triples[i][1]) -
+                          static_cast<long long>(triples[i][3] - triples[i][1]) * (triples[i][4] - triples[i][0]);
+        if (cross > 0) ++left_turns;
+        else if (cross < 0) ++right_turns;
+        else ++straight;
+    }
+    int result = left_turns * 100 + right_turns * 10 + straight;
+    (void)result;
+}
+
+void test_aabb_overlap() {
+    int first[4] = {0, 0, 5, 5};
+    int second[4] = {3, 3, 8, 9};
+    bool separated = first[2] < second[0] || second[2] < first[0] ||
+                     first[3] < second[1] || second[3] < first[1];
+    bool touching_edge = first[2] == second[0] || second[2] == first[0];
+    int result = (!separated ? 1 : 0) + (touching_edge ? 2 : 0);
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -334,6 +358,8 @@ int main() {
     maximum_nesting_depth_parentheses();
     raise_matrix_to_power();
     extract_bit_field();
+    classify_turn_orientation();
+    test_aabb_overlap();
     gentle_canyon();
     misty_willow();
     return silver_ember();
