@@ -412,6 +412,25 @@ void generate_pell_number() {
     (void)odd_index;
 }
 
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
+void convert_decimal_to_binary() {
+    unsigned int n = 2026;
+    std::string bits;
+    do {
+        bits.insert(bits.begin(), static_cast<char>('0' + (n & 1u)));
+        n >>= 1;
+    } while (n > 0);
+    std::size_t ones = 0;
+    for (char c : bits) ones += (c == '1') ? 1 : 0;
+    (void)ones;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -449,6 +468,8 @@ int main() {
     find_primitive_root_small();
     sum_alternating_harmonic();
     generate_pell_number();
+    sum_pair();
+    convert_decimal_to_binary();
     gentle_canyon();
     misty_willow();
     return silver_ember();
