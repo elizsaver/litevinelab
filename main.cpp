@@ -305,20 +305,6 @@ void extract_bit_field() {
     (void)result;
 }
 
-void classify_turn_orientation() {
-    int triples[4][6] = {{0, 0, 1, 1, 2, 2}, {0, 0, 1, 0, 1, 1}, {0, 0, 1, 1, 2, 0}, {2, 3, 2, 3, 5, 1}};
-    int left_turns = 0, right_turns = 0, straight = 0;
-    for (int i = 0; i < 4; ++i) {
-        long long cross = static_cast<long long>(triples[i][2] - triples[i][0]) * (triples[i][5] - triples[i][1]) -
-                          static_cast<long long>(triples[i][3] - triples[i][1]) * (triples[i][4] - triples[i][0]);
-        if (cross > 0) ++left_turns;
-        else if (cross < 0) ++right_turns;
-        else ++straight;
-    }
-    int result = left_turns * 100 + right_turns * 10 + straight;
-    (void)result;
-}
-
 void test_aabb_overlap() {
     int first[4] = {0, 0, 5, 5};
     int second[4] = {3, 3, 8, 9};
@@ -410,13 +396,6 @@ void generate_pell_number() {
     bool odd_index = pell[15] % 2 == 1;
     (void)identity;
     (void)odd_index;
-}
-
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
 }
 
 void convert_decimal_to_binary() {
@@ -522,7 +501,6 @@ int main() {
     maximum_nesting_depth_parentheses();
     raise_matrix_to_power();
     extract_bit_field();
-    classify_turn_orientation();
     test_aabb_overlap();
     execute_accumulator_program();
     check_sentence_pangram_unique();
@@ -530,7 +508,6 @@ int main() {
     find_primitive_root_small();
     sum_alternating_harmonic();
     generate_pell_number();
-    sum_pair();
     convert_decimal_to_binary();
     extract_rightmost_zero_bit();
     manacher_longest_palindrome();
