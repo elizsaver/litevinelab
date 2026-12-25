@@ -461,6 +461,38 @@ void manacher_longest_palindrome() {
     (void)best;
 }
 
+void count_integer_partitions() {
+    const int n = 40;
+    std::vector<long long> p(n + 1, 0);
+    p[0] = 1;
+    for (int part = 1; part <= n; ++part) {
+        for (int total = part; total <= n; ++total) p[static_cast<std::size_t>(total)] += p[static_cast<std::size_t>(total - part)];
+    }
+    (void)p[n];
+}
+
+void decode_base58_text() {
+    const std::string alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+    std::string encoded = "2gPih";
+    std::vector<unsigned int> bytes(1, 0u);
+    for (char ch : encoded) {
+        unsigned int carry = static_cast<unsigned int>(alphabet.find(ch));
+        for (std::size_t i = 0; i < bytes.size(); ++i) {
+            carry += bytes[i] * 58u;
+            bytes[i] = carry & 0xFFu;
+            carry >>= 8;
+        }
+        while (carry != 0u) {
+            bytes.push_back(carry & 0xFFu);
+            carry >>= 8;
+        }
+    }
+    unsigned int checksum = 0u;
+    for (std::size_t i = 0; i < bytes.size(); ++i) checksum += bytes[i] << (i % 3u);
+    unsigned int result = checksum * 10u + static_cast<unsigned int>(bytes.size());
+    (void)result;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -502,6 +534,8 @@ int main() {
     convert_decimal_to_binary();
     extract_rightmost_zero_bit();
     manacher_longest_palindrome();
+    count_integer_partitions();
+    decode_base58_text();
     gentle_canyon();
     misty_willow();
     return silver_ember();
