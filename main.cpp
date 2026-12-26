@@ -305,16 +305,6 @@ void extract_bit_field() {
     (void)result;
 }
 
-void test_aabb_overlap() {
-    int first[4] = {0, 0, 5, 5};
-    int second[4] = {3, 3, 8, 9};
-    bool separated = first[2] < second[0] || second[2] < first[0] ||
-                     first[3] < second[1] || second[3] < first[1];
-    bool touching_edge = first[2] == second[0] || second[2] == first[0];
-    int result = (!separated ? 1 : 0) + (touching_edge ? 2 : 0);
-    (void)result;
-}
-
 void execute_accumulator_program() {
     std::vector<std::pair<int, int>> program = {{0, 5}, {1, 3}, {2, 4}, {3, 2}, {4, 0}, {5, -1}};
     long long acc = 0;
@@ -501,7 +491,6 @@ int main() {
     maximum_nesting_depth_parentheses();
     raise_matrix_to_power();
     extract_bit_field();
-    test_aabb_overlap();
     execute_accumulator_program();
     check_sentence_pangram_unique();
     count_gray_code_neighbors();
