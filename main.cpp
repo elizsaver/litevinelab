@@ -486,13 +486,6 @@ void classify_turn_orientation() {
     (void)result;
 }
 
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
-}
-
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -535,7 +528,6 @@ int main() {
     decode_base58_text();
     test_aabb_overlap();
     classify_turn_orientation();
-    sum_pair();
     gentle_canyon();
     misty_willow();
     return silver_ember();
