@@ -472,6 +472,27 @@ void test_aabb_overlap() {
     (void)result;
 }
 
+void classify_turn_orientation() {
+    int triples[4][6] = {{0, 0, 1, 1, 2, 2}, {0, 0, 1, 0, 1, 1}, {0, 0, 1, 1, 2, 0}, {2, 3, 2, 3, 5, 1}};
+    int left_turns = 0, right_turns = 0, straight = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long cross = static_cast<long long>(triples[i][2] - triples[i][0]) * (triples[i][5] - triples[i][1]) -
+                          static_cast<long long>(triples[i][3] - triples[i][1]) * (triples[i][4] - triples[i][0]);
+        if (cross > 0) ++left_turns;
+        else if (cross < 0) ++right_turns;
+        else ++straight;
+    }
+    int result = left_turns * 100 + right_turns * 10 + straight;
+    (void)result;
+}
+
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
 extern "C" int silver_ember();
 extern "C" void gentle_canyon();
 extern "C" void misty_willow();
@@ -513,6 +534,8 @@ int main() {
     count_integer_partitions();
     decode_base58_text();
     test_aabb_overlap();
+    classify_turn_orientation();
+    sum_pair();
     gentle_canyon();
     misty_willow();
     return silver_ember();
